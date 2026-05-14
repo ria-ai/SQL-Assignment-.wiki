@@ -1,4 +1,4 @@
-# Select all columns from the EMPLOYEES table
+#  Select all columns from the EMPLOYEES table
 ```
 select 
 ```
