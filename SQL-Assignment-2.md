@@ -16,4 +16,12 @@ SELECT first_name, last_name FROM EMPLOYEES WHERE LENGTH(first_name) > 6;
 ```
 <img width="1440" height="900" alt="Screenshot 2026-05-18 at 2 40 23 PM" src="https://github.com/user-attachments/assets/abbcbf7d-d8e0-4da4-9dd2-7f28f1dc54bf" />
 
+# Show employee details with annual salary
+```
+SELECT first_name,last_name,salary,salary * 12 AS annual_salary FROM EMPLOYEES;
+```
+<img width="1440" height="900" alt="Screenshot 2026-05-18 at 3 54 00 PM" src="https://github.com/user-attachments/assets/f7b144af-94a5-42f4-9bb1-9d11711eab1e" />
+
+
+
 
