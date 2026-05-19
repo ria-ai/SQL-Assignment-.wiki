@@ -36,5 +36,7 @@ ON e.manager_id = m.employee_id
 LEFT JOIN DEPARTMENTS d
 ON e.department_id = d.department_id;
 ```
+<img width="1440" height="900" alt="Screenshot 2026-05-19 at 9 06 19 PM" src="https://github.com/user-attachments/assets/4dfff0d6-37a8-4c6f-8fbe-d94afe8346df" />
+
 
 
