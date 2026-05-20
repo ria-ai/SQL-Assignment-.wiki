@@ -132,10 +132,120 @@ ON c.region_id = r.region_id;
 ```
 <img width="1440" height="900" alt="Screenshot 2026-05-20 at 2 19 18 PM" src="https://github.com/user-attachments/assets/76e83c76-4870-4b1b-8d0f-160e04a44911" />
 
+# Write a query to find employees working in the ‘Sales’ department along with their location
+```
+SELECT e.first_name,
+       e.last_name,
+       d.department_name,
+       l.city
+FROM EMPLOYEES e
+JOIN DEPARTMENTS d
+ON e.department_id = d.department_id
+JOIN LOCATIONS l
+ON d.location_id = l.location_id
+WHERE d.department_name = 'Sales';
+```
+<img width="1440" height="900" alt="Screenshot 2026-05-20 at 2 32 07 PM" src="https://github.com/user-attachments/assets/88ab46a0-f46b-4ec4-9a7b-7294998c5231" />
 
 
+# List employees whose department is located in the same city as their manager’s department
+```SELECT e.first_name || ' ' || e.last_name AS employee_name,
+       l1.city AS employee_city,
+       m.first_name || ' ' || m.last_name AS manager_name,
+       l2.city AS manager_city
+FROM EMPLOYEES e
+JOIN EMPLOYEES m
+ON e.manager_id = m.employee_id
+JOIN DEPARTMENTS d1
+ON e.department_id = d1.department_id
+JOIN LOCATIONS l1
+ON d1.location_id = l1.location_id
+JOIN DEPARTMENTS d2
+ON m.department_id = d2.department_id
+JOIN LOCATIONS l2
+ON d2.location_id = l2.location_id
+WHERE l1.city = l2.city;
+```
+<img width="1440" height="900" alt="Screenshot 2026-05-20 at 3 34 14 PM" src="https://github.com/user-attachments/assets/be32f51f-5c0b-4437-9f2c-3f859197f10e" />
 
+# Display department name, average salary, and maximum salary in each department
+```
+SELECT d.department_name,
+       AVG(e.salary) AS avg_salary,
+       MAX(e.salary) AS max_salary
+FROM DEPARTMENTS d
+LEFT JOIN EMPLOYEES e
+ON d.department_id = e.department_id
+GROUP BY d.department_name;
+```
+<img width="1440" height="900" alt="Screenshot 2026-05-20 at 3 40 44 PM" src="https://github.com/user-attachments/assets/31936132-c4b3-4c85-840b-42c35ce8107c" />
 
+# Write a query to show employees who do not have a manager
+```
+SELECT first_name,last_name,manager_id
+FROM EMPLOYEES
+WHERE manager_id IS NULL;
+```
+<img width="1440" height="900" alt="Screenshot 2026-05-20 at 3 44 10 PM" src="https://github.com/user-attachments/assets/3f12e7e8-d0de-4206-9282-c4e7e9d69422" />
+
+# Display job title and total salary paid for each job role
+```
+SELECT j.job_title,
+       SUM(e.salary) AS total_salary
+FROM EMPLOYEES e
+JOIN JOBS j
+ON e.job_id = j.job_id
+GROUP BY j.job_title;
+```
+<img width="1440" height="900" alt="Screenshot 2026-05-20 at 3 48 57 PM" src="https://github.com/user-attachments/assets/f0a750e9-0ab4-4f04-9fde-837ce551e7f0" />
+
+# List employees working in departments located in the United States
+```
+SELECT e.first_name,
+       e.last_name,
+       d.department_name,
+       c.country_name
+FROM EMPLOYEES e
+JOIN DEPARTMENTS d
+ON e.department_id = d.department_id
+JOIN LOCATIONS l
+ON d.location_id = l.location_id
+JOIN COUNTRIES c
+ON l.country_id = c.country_id
+WHERE c.country_name = 'United States';
+```
+<img width="1440" height="900" alt="Screenshot 2026-05-20 at 4 03 58 PM" src="https://github.com/user-attachments/assets/b252d6d1-f535-4879-88e9-d1382a20e05c" />
+
+# Write a query to display employees and their previous job history (use JOB_HISTORY table)
+```
+SELECT e.first_name,
+       e.last_name,
+       jh.start_date,
+       jh.end_date,
+       j.job_title
+FROM EMPLOYEES e
+JOIN JOB_HISTORY jh
+ON e.employee_id = jh.employee_id
+JOIN JOBS j
+ON jh.job_id = j.job_id;
+```
+<img width="1440" height="900" alt="Screenshot 2026-05-20 at 4 17 19 PM" src="https://github.com/user-attachments/assets/fb71c92f-8719-4003-a87f-e31ef9cf4535" />
+
+# Display employees who changed jobs within the same department
+```
+SELECT e.employee_id,
+       e.first_name,
+       e.last_name,
+       jh.department_id,
+       jh.job_id AS previous_job,
+       e.job_id AS current_job
+FROM EMPLOYEES e
+JOIN JOB_HISTORY jh
+ON e.employee_id = jh.employee_id
+WHERE jh.department_id = e.department_id
+  AND jh.job_id <> e.job_id;
+```
+<img width="1440" height="900" alt="Screenshot 2026-05-20 at 4 24 15 PM" src="https://github.com/user-attachments/assets/0a1a4f2c-6e85-47eb-b45a-b2f61b38c2db" />
 
 
 
