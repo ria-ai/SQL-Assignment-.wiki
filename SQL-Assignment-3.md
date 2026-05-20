@@ -38,5 +38,86 @@ ON e.department_id = d.department_id;
 ```
 <img width="1440" height="900" alt="Screenshot 2026-05-19 at 9 06 19 PM" src="https://github.com/user-attachments/assets/4dfff0d6-37a8-4c6f-8fbe-d94afe8346df" />
 
+# List all employees who work in the same department as their manager
+```
+SELECT e.first_name || ' ' || e.last_name AS employee_name,
+       m.first_name || ' ' || m.last_name AS manager_name,
+       e.department_id
+FROM EMPLOYEES e
+JOIN EMPLOYEES m
+ON e.manager_id = m.employee_id
+WHERE e.department_id = m.department_id;
+```
+<img width="1440" height="900" alt="Screenshot 2026-05-20 at 9 58 46 AM" src="https://github.com/user-attachments/assets/c3adb138-3eb4-4453-a6a6-555c3c492c4c" />
+
+# Show employees whose salary is greater than their manager’s salary
+```
+SELECT e.first_name || ' ' || e.last_name AS employee_name,
+       e.salary AS employee_salary,
+       m.first_name || ' ' || m.last_name AS manager_name,
+       m.salary AS manager_salary
+FROM EMPLOYEES e
+JOIN EMPLOYEES m
+ON e.manager_id = m.employee_id
+WHERE e.salary > m.salary;
+```
+<img width="1440" height="900" alt="Screenshot 2026-05-20 at 10 20 43 AM" src="https://github.com/user-attachments/assets/3df75942-9c41-44a2-a689-2171b6495eb1" />
+
+# Display department name and the number of employees in each department
+```
+SELECT d.department_name,
+       COUNT(e.employee_id) AS total_employees
+FROM DEPARTMENTS d
+LEFT JOIN EMPLOYEES e
+ON d.department_id = e.department_id
+GROUP BY d.department_name;
+```
+<img width="1440" height="900" alt="Screenshot 2026-05-20 at 10 25 55 AM" src="https://github.com/user-attachments/assets/908f34a8-2eaf-4fa7-bf61-1f8bf32cb996" />
+
+# Write a query to show employees and their job grades based on salary range(assume job grades table exists or simulate using CASE).
+```
+SELECT first_name,
+       last_name,
+       salary,
+       CASE
+           WHEN salary >= 20000 THEN 'Grade A'
+           WHEN salary >= 10000 THEN 'Grade B'
+           WHEN salary >= 5000 THEN 'Grade C'
+           ELSE 'Grade D'
+       END AS job_grade
+FROM EMPLOYEES;
+```
+<img width="1440" height="900" alt="Screenshot 2026-05-20 at 10 36 43 AM" src="https://github.com/user-attachments/assets/e63b9ac5-d9d5-4359-8c5f-949b3f09d668" />
+
+# List all departments, including those with no employees
+```
+SELECT d.department_id,
+       d.department_name,
+       e.first_name,
+       e.last_name
+FROM DEPARTMENTS d
+LEFT JOIN EMPLOYEES e
+ON d.department_id = e.department_id;
+```
+<img width="1440" height="900" alt="Screenshot 2026-05-20 at 10 49 58 AM" src="https://github.com/user-attachments/assets/5fd5bea6-8b70-4eb1-bace-52786d4cc4c1" />
+
+# Display employees hired after their manager was hired
+```
+SELECT e.first_name || ' ' || e.last_name AS employee_name,
+       e.hire_date AS employee_hire_date,
+       m.first_name || ' ' || m.last_name AS manager_name,
+       m.hire_date AS manager_hire_date
+FROM EMPLOYEES e
+JOIN EMPLOYEES m
+ON e.manager_id = m.employee_id
+WHERE e.hire_date > m.hire_date;
+```
+<img width="1440" height="900" alt="Screenshot 2026-05-20 at 11 18 08 AM" src="https://github.com/user-attachments/assets/0567ac05-e655-426f-a8b1-2aac6957e799" />
+
+
+
+
+
+
 
 
