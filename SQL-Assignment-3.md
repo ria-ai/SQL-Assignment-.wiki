@@ -114,6 +114,27 @@ WHERE e.hire_date > m.hire_date;
 ```
 <img width="1440" height="900" alt="Screenshot 2026-05-20 at 11 18 08 AM" src="https://github.com/user-attachments/assets/0567ac05-e655-426f-a8b1-2aac6957e799" />
 
+# Show employee name, department name, country name, and region name
+```
+SELECT e.first_name || ' ' || e.last_name AS employee_name,
+       d.department_name,
+       c.country_name,
+       r.region_name
+FROM EMPLOYEES e
+JOIN DEPARTMENTS d
+ON e.department_id = d.department_id
+JOIN LOCATIONS l
+ON d.location_id = l.location_id
+JOIN COUNTRIES c
+ON l.country_id = c.country_id
+JOIN REGIONS r
+ON c.region_id = r.region_id;
+```
+<img width="1440" height="900" alt="Screenshot 2026-05-20 at 2 19 18 PM" src="https://github.com/user-attachments/assets/76e83c76-4870-4b1b-8d0f-160e04a44911" />
+
+
+
+
 
 
 
