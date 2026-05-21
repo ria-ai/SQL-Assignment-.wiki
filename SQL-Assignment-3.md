@@ -212,7 +212,7 @@ JOIN LOCATIONS l
 ON d.location_id = l.location_id
 JOIN COUNTRIES c
 ON l.country_id = c.country_id
-WHERE c.country_name = 'United States';
+WHERE lower(c.country_name ) = 'United States of America';
 ```
 <img width="1440" height="900" alt="Screenshot 2026-05-20 at 4 03 58 PM" src="https://github.com/user-attachments/assets/b252d6d1-f535-4879-88e9-d1382a20e05c" />
 
