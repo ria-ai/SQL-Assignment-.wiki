@@ -201,20 +201,9 @@ GROUP BY j.job_title;
 
 # List employees working in departments located in the United States
 ```
-SELECT e.first_name,
-       e.last_name,
-       d.department_name,
-       c.country_name
-FROM EMPLOYEES e
-JOIN DEPARTMENTS d
-ON e.department_id = d.department_id
-JOIN LOCATIONS l
-ON d.location_id = l.location_id
-JOIN COUNTRIES c
-ON l.country_id = c.country_id
-WHERE lower(c.country_name ) = 'United States of America';
+select e.employee_id,e.first_name,e.salary,d.department_name,c.country_name from employees e,departments d,locations l,countries c where e.department_id=d.department_id and d.location_id=l.location_id and l.country_id=c.country_id and c.country_name line 'United Stated of America';
 ```
-<img width="1440" height="900" alt="Screenshot 2026-05-20 at 4 03 58 PM" src="https://github.com/user-attachments/assets/b252d6d1-f535-4879-88e9-d1382a20e05c" />
+<img width="1440" height="900" alt="Screenshot 2026-05-22 at 1 53 33 PM" src="https://github.com/user-attachments/assets/b57d9815-c872-4bbf-9351-e758d9f832a6" />
 
 # Write a query to display employees and their previous job history (use JOB_HISTORY table)
 ```
